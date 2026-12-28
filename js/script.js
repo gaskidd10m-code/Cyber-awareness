@@ -2,32 +2,143 @@ document.documentElement.classList.add('js');
 
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Scam-message example.
-var hint = document.getElementById('hint');
-var flags = document.querySelectorAll('.flag');
-flags.forEach(function (flag) {
-  function showWarning() {
-    flags.forEach(function (item) {
-      item.classList.remove('on', 'pulse');
-      item.setAttribute('aria-pressed', 'false');
-    });
-    flag.classList.add('on');
-    flag.setAttribute('aria-pressed', 'true');
-    if (hint) {
-      var label = document.createElement('b');
-      label.textContent = 'Warning sign: ';
-      hint.replaceChildren(label, document.createTextNode(flag.dataset.tip || ''));
-      hint.classList.add('is-active');
-    }
+// Interactive multi-scenario scam-message phone mockup.
+var smsScenarios = {
+  momo: {
+    sender: 'Unknown number',
+    parts: [
+      { flag: 'URGENT:', tip: 'Urgency. Scammers want you to act before you think.' },
+      { text: ' Your MoMo account has been ' },
+      { flag: 'blocked', tip: 'Threat. A real network will not block you by SMS and ask you to fix it through a private message.' },
+      { text: '. Send your ' },
+      { flag: 'PIN and the code we sent', tip: 'Never share your PIN or an OTP with anyone, even someone who says they are from a network or bank.' },
+      { text: ' to ' },
+      { flag: '0XX 123 4567', tip: 'Unknown personal number. Verify contact details through official channels.' },
+      { text: ' to reopen it.' }
+    ]
+  },
+  transfer: {
+    sender: '+233 24 XXX XXXX',
+    parts: [
+      { text: 'Hello, I mistakenly sent ' },
+      { flag: 'GH\u20B5 850', tip: 'Fake deposit alert. Sometimes a scammer sends a fake SMS before any real money arrives.' },
+      { text: ' to your wallet. My child is in the hospital, ' },
+      { flag: 'please send it back now', tip: 'Emotional pressure. Always check your actual MoMo balance first, not just an SMS.' },
+      { text: ' to ' },
+      { flag: 'this different number', tip: 'Asking you to send money to another number is a common reversal trick.' },
+      { text: '.' }
+    ]
+  },
+  whatsapp: {
+    sender: 'Friend (Compromised)',
+    parts: [
+      { text: 'Hi! Sorry, I accidentally sent my ' },
+      { flag: '6-digit verification code', tip: 'That code is for YOUR WhatsApp account. Sharing it lets them take over your WhatsApp.' },
+      { text: ' to your phone by mistake. Please ' },
+      { flag: 'forward it to me fast', tip: 'Even if the message comes from a friend, their account may already be hijacked—call them directly.' },
+      { text: '.' }
+    ]
   }
-  flag.addEventListener('click', showWarning);
-  flag.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      showWarning();
+};
+
+var smsBox = document.getElementById('sms');
+var smsSender = document.getElementById('sms-sender');
+var flagProgress = document.getElementById('flag-progress');
+var hint = document.getElementById('hint');
+var phoneTabs = document.querySelectorAll('.phone-tab');
+var phoneEl = document.querySelector('.phone');
+
+function renderSmsScenario(key) {
+  var scenario = smsScenarios[key];
+  if (!scenario || !smsBox) return;
+  if (smsSender) smsSender.textContent = scenario.sender;
+  smsBox.innerHTML = '';
+  if (!reducedMotion) {
+    smsBox.classList.remove('is-switching');
+    void smsBox.offsetWidth;
+    smsBox.classList.add('is-switching');
+  }
+  if (hint) {
+    hint.textContent = 'Tap or press Enter on any highlighted phrase to see why it is a warning sign.';
+    hint.classList.remove('is-active');
+  }
+
+  var totalFlags = 0;
+  var inspectedSet = new Set();
+
+  scenario.parts.forEach(function (part) {
+    if (part.text) {
+      smsBox.appendChild(document.createTextNode(part.text));
+      return;
     }
+    var idx = totalFlags++;
+    var span = document.createElement('span');
+    span.className = idx === 0 ? 'flag pulse' : 'flag';
+    span.textContent = part.flag;
+    span.dataset.tip = part.tip;
+    span.tabIndex = 0;
+    span.setAttribute('role', 'button');
+    span.setAttribute('aria-pressed', 'false');
+
+    function inspect() {
+      smsBox.querySelectorAll('.flag').forEach(function (el) {
+        el.classList.remove('on', 'pulse');
+        el.setAttribute('aria-pressed', 'false');
+      });
+      span.classList.add('on', 'inspected');
+      span.setAttribute('aria-pressed', 'true');
+      inspectedSet.add(idx);
+      if (flagProgress) {
+        flagProgress.textContent = inspectedSet.size + ' of ' + totalFlags + ' flags checked';
+      }
+      if (hint) {
+        var label = document.createElement('b');
+        label.textContent = 'Warning sign: ';
+        hint.replaceChildren(label, document.createTextNode(part.tip));
+        hint.classList.add('is-active');
+      }
+    }
+
+    span.addEventListener('click', inspect);
+    span.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        inspect();
+      }
+    });
+    smsBox.appendChild(span);
+  });
+
+  if (flagProgress) {
+    flagProgress.textContent = '0 of ' + totalFlags + ' flags checked';
+  }
+}
+
+phoneTabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    phoneTabs.forEach(function (t) {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    renderSmsScenario(tab.dataset.sms);
   });
 });
+renderSmsScenario('momo');
+
+// Subtle 3D tilt on the phone mockup on desktop hover.
+if (phoneEl && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  phoneEl.addEventListener('mousemove', function (event) {
+    var rect = phoneEl.getBoundingClientRect();
+    var x = (event.clientX - rect.left) / rect.width - 0.5;
+    var y = (event.clientY - rect.top) / rect.height - 0.5;
+    phoneEl.style.transform = 'perspective(900px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg) translateY(-3px)';
+  });
+  phoneEl.addEventListener('mouseleave', function () {
+    phoneEl.style.transform = '';
+  });
+}
 
 // Mobile navigation and sticky active-section highlighting.
 var nav = document.querySelector('nav');
@@ -119,6 +230,33 @@ if (statEl && !reducedMotion && 'IntersectionObserver' in window) {
   countObserver.observe(statEl);
 }
 
+// Interactive safety rules checklist.
+var ruleCards = document.querySelectorAll('.rule-card');
+var rulesTally = document.querySelector('.rules-tally');
+ruleCards.forEach(function (card, index) {
+  var badge = card.querySelector('.rule-num');
+  var originalNum = String(index + 1);
+  function toggleRule() {
+    var checked = card.classList.toggle('checked');
+    card.setAttribute('aria-pressed', String(checked));
+    if (badge) badge.textContent = checked ? '\u2713' : originalNum;
+    var count = document.querySelectorAll('.rule-card.checked').length;
+    if (rulesTally) {
+      rulesTally.textContent = count === ruleCards.length
+        ? 'All ' + ruleCards.length + ' habits checked'
+        : count + ' of ' + ruleCards.length + ' checked';
+      rulesTally.classList.toggle('complete', count === ruleCards.length);
+    }
+  }
+  card.addEventListener('click', toggleRule);
+  card.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleRule();
+    }
+  });
+});
+
 // Safety tips copy.
 var copyButton = document.querySelector('.copy-tips');
 var copyStatus = document.querySelector('.copy-status');
@@ -158,6 +296,21 @@ if (copyButton && copyStatus) {
     copyStatus.textContent = copied
       ? 'Safety rules copied to clipboard.'
       : 'Copy is unavailable in this browser. Please select and copy the rules.';
+    if (copied) {
+      copyButton.textContent = 'Copied \u2713';
+      setTimeout(function () { copyButton.textContent = 'Copy safety rules'; }, 2200);
+    }
+  });
+}
+
+// FAQ Expand all / Collapse all.
+var faqToggleAll = document.querySelector('.faq-toggle-all');
+var faqItems = document.querySelectorAll('.faq details');
+if (faqToggleAll && faqItems.length) {
+  faqToggleAll.addEventListener('click', function () {
+    var anyClosed = Array.prototype.some.call(faqItems, function (d) { return !d.open; });
+    faqItems.forEach(function (d) { d.open = anyClosed; });
+    faqToggleAll.textContent = anyClosed ? 'Collapse all' : 'Expand all';
   });
 }
 
@@ -165,7 +318,7 @@ if (copyButton && copyStatus) {
 var quizData = [
   { text: '“Official” text: Your account is suspended. Reply with your PIN now or lose access.', answer: 'Scam', explanation: 'Legitimate services do not ask for a PIN through a message.' },
   { text: 'A bank’s official app sends a routine in-app notification asking you to open the app, not to reply with a password.', answer: 'Real', explanation: 'Normal in-app notices direct you to the official app rather than asking for credentials in a reply.' },
-  { text: '“You won GH₵5,000. Pay a processing fee to a personal number to receive it.”', answer: 'Scam', explanation: 'Unexpected prizes that require an upfront fee or payment to a personal number are classic scam signs.' },
+  { text: '“You won GH\u20B55,000. Pay a processing fee to a personal number to receive it.”', answer: 'Scam', explanation: 'Unexpected prizes that require an upfront fee or payment to a personal number are classic scam signs.' },
   { text: 'A message claims to be from a loved one and asks for an OTP that was just sent to your phone.', answer: 'Scam', explanation: 'Never share an OTP; verify the person by calling them on a known number.' },
   { text: 'An unknown caller says money was sent by mistake and demands immediate repayment before you check your balance.', answer: 'Scam', explanation: 'Always check your actual account balance and verify with your provider before sending anything back.' }
 ];

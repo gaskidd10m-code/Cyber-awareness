@@ -17,10 +17,7 @@
   <!-- Navigation -->
   <nav aria-label="Main navigation">
     <div class="wrap nav-inner">
-      <a class="nav-brand" href="#">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Effuanta Cyber Awareness</span>
-      </a>
+      <a class="nav-brand" href="#">Effuanta Cyber Awareness</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Open navigation menu</span>
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
@@ -53,24 +50,20 @@
           <span class="phone-pill"></span>
           <span>SMS</span>
         </div>
+        <div class="phone-tabs" role="tablist" aria-label="Sample scam messages">
+          <button type="button" class="phone-tab active" role="tab" aria-selected="true" data-sms="momo">MoMo block</button>
+          <button type="button" class="phone-tab" role="tab" aria-selected="false" data-sms="transfer">Wrong transfer</button>
+          <button type="button" class="phone-tab" role="tab" aria-selected="false" data-sms="whatsapp">WhatsApp code</button>
+        </div>
         <div class="bar">
           <span class="sender-dot" aria-hidden="true">?</span>
           <div>
-            <strong>Unknown number</strong>
-            <small>Sample scam SMS</small>
+            <strong id="sms-sender">Unknown number</strong>
+            <small id="sms-meta">Sample scam SMS &middot; <span id="flag-progress">0 of 4 flags checked</span></small>
           </div>
         </div>
-        <div class="sms" id="sms">
-          <span class="flag pulse" data-tip="Urgency. Scammers want you to act before you think." tabindex="0" role="button" aria-pressed="false">URGENT:</span>
-          Your MoMo account has been
-          <span class="flag" data-tip="Threat. A real network will not block you by SMS and ask you to fix it through a private message." tabindex="0" role="button" aria-pressed="false">blocked</span>.
-          Send your
-          <span class="flag" data-tip="Never share your PIN or an OTP with anyone, even someone who says they are from a network or bank." tabindex="0" role="button" aria-pressed="false">PIN and the code we sent</span>
-          to
-          <span class="flag" data-tip="Unknown personal number. Verify contact details through official channels." tabindex="0" role="button" aria-pressed="false">0XX 123 4567</span>
-          to reopen it.
-        </div>
-        <p class="hint" id="hint">Tap or press Enter on a highlighted phrase to inspect the warning sign. (Example message)</p>
+        <div class="sms" id="sms"></div>
+        <p class="hint" id="hint">Tap or press Enter on any highlighted phrase to see why it is a warning sign.</p>
       </div>
     </div>
   </header>
@@ -86,6 +79,16 @@
           <div class="attendance-stat reveal">
             <span class="stat-number" data-count="270">270</span>
             <span class="stat-label">community members reached (200 men and 70 women)</span>
+          </div>
+          <div class="audience-meter reveal" aria-label="Audience breakdown: 200 men and 70 women">
+            <div class="meter-track">
+              <div class="meter-men" style="--target-width: 74.1%"></div>
+              <div class="meter-women" style="--target-width: 25.9%"></div>
+            </div>
+            <div class="meter-legend">
+              <span><i class="dot-men" aria-hidden="true"></i> 200 men (74%)</span>
+              <span><i class="dot-women" aria-hidden="true"></i> 70 women (26%)</span>
+            </div>
           </div>
         </div>
         <dl class="facts">
@@ -162,12 +165,16 @@
           <p>The session was delivered face-to-face through spoken presentations by Ayembillah Ibrahim Gambo and Prince Ahovey Benedict, followed by an open floor for questions from attendees.</p>
         </div>
 
+        <div class="rules-header">
+          <p class="rules-prompt">Click a rule to mark it as part of your daily habits:</p>
+          <span class="rules-tally" aria-live="polite">0 of 5 checked</span>
+        </div>
         <div class="rules-grid" aria-label="Five safety rules">
-          <article class="rule-card reveal"><span>1</span><p>Never share your PIN or OTP with anyone.</p></article>
-          <article class="rule-card reveal"><span>2</span><p>Do not click unknown links.</p></article>
-          <article class="rule-card reveal"><span>3</span><p>Verify before sending money: call through a known number.</p></article>
-          <article class="rule-card reveal"><span>4</span><p>Use a screen lock and keep your phone updated.</p></article>
-          <article class="rule-card reveal"><span>5</span><p>If scammed, report quickly and contact the relevant provider.</p></article>
+          <article class="rule-card reveal" tabindex="0" role="button" aria-pressed="false"><span class="rule-num">1</span><p>Never share your PIN or OTP with anyone.</p></article>
+          <article class="rule-card reveal" tabindex="0" role="button" aria-pressed="false"><span class="rule-num">2</span><p>Do not click unknown links.</p></article>
+          <article class="rule-card reveal" tabindex="0" role="button" aria-pressed="false"><span class="rule-num">3</span><p>Verify before sending money: call through a known number.</p></article>
+          <article class="rule-card reveal" tabindex="0" role="button" aria-pressed="false"><span class="rule-num">4</span><p>Use a screen lock and keep your phone updated.</p></article>
+          <article class="rule-card reveal" tabindex="0" role="button" aria-pressed="false"><span class="rule-num">5</span><p>If scammed, report quickly and contact the relevant provider.</p></article>
         </div>
 
         <div class="copy-row">
@@ -230,8 +237,13 @@
         </div>
 
         <div>
-          <h3 class="faq-heading">Common scam questions &amp; answers</h3>
-          <p class="faq-intro">Prepared reference answers covering frequent scam patterns in Ghana.</p>
+          <div class="faq-bar">
+            <div>
+              <h3 class="faq-heading">Common scam questions &amp; answers</h3>
+              <p class="faq-intro">Prepared reference answers covering frequent scam patterns in Ghana.</p>
+            </div>
+            <button class="faq-toggle-all" type="button">Expand all</button>
+          </div>
           <div class="faq">
             <details><summary>Will a real mobile money provider ask for my PIN or OTP?</summary><p>No. Keep PINs and one-time codes private. A provider should not ask you to reveal them.</p></details>
             <details><summary>What should I do about a “wrong transfer” call?</summary><p>Do not send money or information immediately. Check your actual account balance and contact the provider or person through a trusted number.</p></details>
