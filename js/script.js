@@ -332,6 +332,7 @@ function renderQuiz() {
   quizAnswers = [];
   quizContainer.innerHTML = '';
   quizResult.textContent = '';
+  quizResult.classList.remove('is-done');
   retryQuiz.hidden = true;
   if (quizProgressBar) quizProgressBar.style.width = '0%';
   quizData.forEach(function (item, index) {
@@ -359,6 +360,7 @@ function renderQuiz() {
         if (answeredCount === quizData.length) {
           var score = quizAnswers.filter(Boolean).length;
           quizResult.textContent = 'Score: ' + score + ' of ' + quizData.length;
+          quizResult.classList.add('is-done');
           retryQuiz.hidden = false;
         } else {
           quizResult.textContent = 'Answered ' + answeredCount + ' of ' + quizData.length;
@@ -441,6 +443,24 @@ document.querySelectorAll('.gallery-button img').forEach(function (img) {
     button.textContent = 'Photo unavailable';
   });
 });
+
+// Terms of Service dialog.
+var termsTrigger = document.querySelector('.terms-trigger');
+var termsDialog = document.querySelector('.terms-dialog');
+var termsClose = document.querySelector('.terms-close');
+if (termsTrigger && termsDialog) {
+  termsTrigger.addEventListener('click', function () {
+    termsDialog.showModal();
+  });
+  if (termsClose) {
+    termsClose.addEventListener('click', function () {
+      termsDialog.close();
+    });
+  }
+  termsDialog.addEventListener('click', function (event) {
+    if (event.target === termsDialog) termsDialog.close();
+  });
+}
 
 // Scroll progress bar, back-to-top, and navbar scroll shadow.
 var backToTop = document.querySelector('.back-to-top');
