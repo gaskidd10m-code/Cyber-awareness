@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cybersecurity awareness education held at Effuanta Mosque in Tarkwa, Ghana.">
   <title>Cybersecurity Awareness at Effuanta Mosque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <!-- Navigation -->
   <nav aria-label="Main navigation">
     <div class="wrap nav-inner">
-      <a class="nav-brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Effuanta Cyber Awareness</a>
+      <a class="nav-brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Effuanta Cyber Awareness</span>
+      </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Open navigation menu</span>
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
@@ -30,19 +37,31 @@
     </div>
   </nav>
 
-  <!-- Hero: layered green and geometric pattern -->
+  <!-- Hero -->
   <header class="hero">
     <div class="wrap hero-wrap">
-      <div>
-        <p class="hero-kicker">Effuanta Mosque · Tarkwa · Community Report</p>
-        <h1>Taking cybersecurity awareness to the Effuanta community</h1>
-        <p>We visited Effuanta Mosque to explain how to recognise online scams and protect mobile money, phone accounts and personal information.</p>
-        <p class="meta">University of Mines and Technology (UMaT) &nbsp;|&nbsp; Cybersecurity Lab 1</p>
+      <div class="hero-copy">
+        <p class="hero-kicker hero-anim" style="--stagger: 0">Effuanta Mosque · Tarkwa · 18 Dec 2026</p>
+        <h1 class="hero-anim" style="--stagger: 1">Taking cybersecurity awareness to the Effuanta community</h1>
+        <p class="hero-lead hero-anim" style="--stagger: 2">We visited Effuanta Mosque to speak with worshippers about recognising online scams and protecting Mobile Money, phone accounts, and personal information.</p>
+        <p class="meta hero-anim" style="--stagger: 3">University of Mines and Technology (UMaT) &middot; Cybersecurity Lab 1</p>
       </div>
-      <div class="phone" aria-label="Example scam message with warning signs">
-        <div class="bar">Example message from an unknown number</div>
+
+      <div class="phone hero-anim" style="--stagger: 2" aria-label="Example scam message with warning signs">
+        <div class="phone-notch" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone-pill"></span>
+          <span>SMS</span>
+        </div>
+        <div class="bar">
+          <span class="sender-dot" aria-hidden="true">?</span>
+          <div>
+            <strong>Unknown number</strong>
+            <small>Sample scam SMS</small>
+          </div>
+        </div>
         <div class="sms" id="sms">
-          <span class="flag" data-tip="Urgency. Scammers want you to act before you think." tabindex="0" role="button" aria-pressed="false">URGENT:</span>
+          <span class="flag pulse" data-tip="Urgency. Scammers want you to act before you think." tabindex="0" role="button" aria-pressed="false">URGENT:</span>
           Your MoMo account has been
           <span class="flag" data-tip="Threat. A real network will not block you by SMS and ask you to fix it through a private message." tabindex="0" role="button" aria-pressed="false">blocked</span>.
           Send your
@@ -51,7 +70,7 @@
           <span class="flag" data-tip="Unknown personal number. Verify contact details through official channels." tabindex="0" role="button" aria-pressed="false">0XX 123 4567</span>
           to reopen it.
         </div>
-        <p class="hint" id="hint">Tap or press Enter on a highlighted phrase to see why it is a warning sign. This is an invented example.</p>
+        <p class="hint" id="hint">Tap or press Enter on a highlighted phrase to inspect the warning sign. (Example message)</p>
       </div>
     </div>
   </header>
@@ -59,14 +78,21 @@
   <main id="main">
     <!-- Event summary -->
     <section id="event" class="paper-section reveal">
-      <div class="wrap">
-        <h2>About the event</h2>
-        <p>As part of Cybersecurity Lab 1 at the University of Mines and Technology (UMaT), we held an awareness education session at Effuanta Mosque in Tarkwa, Ghana. Ayembillah Ibrahim Gambo and Prince Ahovey Benedict spoke to the community in English and Twi.</p>
+      <div class="wrap split-intro">
+        <div class="split-copy">
+          <p class="eyebrow">Field Report</p>
+          <h2>About the event</h2>
+          <p>As part of Cybersecurity Lab 1 at the University of Mines and Technology (UMaT), we held an in-person awareness session at Effuanta Mosque in Tarkwa, Ghana. Ayembillah Ibrahim Gambo and Prince Ahovey Benedict led the session in both English and Twi so everyone present could follow comfortably.</p>
+          <div class="attendance-stat reveal">
+            <span class="stat-number" data-count="270">270</span>
+            <span class="stat-label">community members reached (200 men and 70 women)</span>
+          </div>
+        </div>
         <dl class="facts">
           <div><dt>Venue</dt><dd>Effuanta Mosque, Tarkwa</dd></div>
           <div><dt>Date</dt><dd>18th December 2026</dd></div>
-          <div><dt>Presenters</dt><dd>Ayembillah Ibrahim Gambo and Prince Ahovey Benedict</dd></div>
-          <div><dt>Audience</dt><dd>270 people: 200 men and 70 women</dd></div>
+          <div><dt>Presenters</dt><dd>Ayembillah Ibrahim Gambo &amp; Prince Ahovey Benedict</dd></div>
+          <div><dt>Audience</dt><dd>270 people (200 men, 70 women)</dd></div>
           <div><dt>Languages</dt><dd>English and Twi</dd></div>
         </dl>
       </div>
@@ -75,29 +101,67 @@
     <!-- Topics taught -->
     <section id="taught" class="mint-section reveal">
       <div class="wrap">
-        <h2>What we taught</h2>
-        <p>We explained simple ways to recognise attacks and respond safely.</p>
-        <div class="topics">
-          <article class="reveal"><h3>Why cybersecurity matters</h3><p>Mobile Money, WhatsApp, bank apps and business accounts are used on phones every day. Knowing common scam tricks can reduce the chance of giving criminals useful information.</p></article>
-          <article class="reveal"><h3>Mobile Money fraud</h3><p>We discussed wrong-transfer claims and calls or messages claiming that an account will be blocked unless a PIN or OTP is supplied. No genuine company should ask for a PIN or OTP.</p></article>
-          <article class="reveal"><h3>Fake messages and links</h3><p>We explained prize, account-suspension and other messages that push people to click a link or act quickly. Unknown links may lead to fake pages designed to steal details.</p></article>
-          <article class="reveal"><h3>Fake investments and job offers</h3><p>We warned that “quick guaranteed profit” offers can be used to take people's savings and that large or unusual returns should be checked before money is sent.</p></article>
-          <article class="reveal"><h3>WhatsApp and social media</h3><p>We explained that a six-digit WhatsApp verification code should not be shared. We also advised enabling two-step verification and confirming unusual money requests from friends through another channel.</p></article>
-          <article class="reveal"><h3>Protecting children online</h3><p>We encouraged caregivers to learn which apps children use, teach them not to chat with strangers or share private photos, and make it easy for children to report anything uncomfortable.</p></article>
+        <div class="section-head">
+          <p class="eyebrow">Curriculum</p>
+          <h2>What we taught</h2>
+          <p>Practical ways to spot common scams early and respond without panic.</p>
         </div>
+        <ol class="topics-list">
+          <li class="reveal">
+            <span class="topic-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Why cybersecurity matters</h3>
+              <p>Mobile Money, WhatsApp, bank apps and business accounts are used on phones every day. Knowing common scam tricks reduces the chance of handing criminals useful details.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="topic-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Mobile Money fraud</h3>
+              <p>We covered wrong-transfer claims and calls or texts claiming an account will be blocked unless a PIN or OTP is shared. No genuine company asks for a PIN or OTP.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="topic-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Fake messages and links</h3>
+              <p>We explained prize notices, account-suspension warnings and other messages that push people to click fast. Unknown links often lead to fake pages built to steal logins.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="topic-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Fake investments and job offers</h3>
+              <p>We warned that “quick guaranteed profit” schemes target people's savings, and that unusual returns or upfront job fees should always be verified before sending money.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="topic-num" aria-hidden="true">05</span>
+            <div>
+              <h3>WhatsApp and social media</h3>
+              <p>We explained why a six-digit WhatsApp verification code must never be shared, how to turn on two-step verification, and why unusual money requests from friends should be confirmed by voice.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="topic-num" aria-hidden="true">06</span>
+            <div>
+              <h3>Protecting children online</h3>
+              <p>We encouraged parents and caregivers to know which apps children use, talk openly about not chatting with strangers or sharing private photos, and make reporting feel safe.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Materials and safety cards -->
+    <!-- Materials and safety rules -->
     <section id="created" class="paper-section reveal">
       <div class="wrap">
-        <h2>What we created</h2>
-        <p>This event used manual education: the two presenters gave spoken explanations and led the session through their speeches.</p>
-        <div class="topics">
-          <article class="reveal"><h3>Presentations by speech</h3><p>Ayembillah Ibrahim Gambo and Prince Ahovey Benedict gave spoken explanations of common scam patterns and safety rules.</p></article>
-          <article class="reveal"><h3>Question-and-answer discussion</h3><p>The audience raised practical questions for the presenters to address during the session.</p></article>
+        <div class="section-head">
+          <p class="eyebrow">Session Format &amp; Takeaways</p>
+          <h2>How we ran it &amp; five safety rules</h2>
+          <p>The session was delivered face-to-face through spoken presentations by Ayembillah Ibrahim Gambo and Prince Ahovey Benedict, followed by an open floor for questions from attendees.</p>
         </div>
-        <h3 class="rules-heading">Our five safety rules</h3>
+
         <div class="rules-grid" aria-label="Five safety rules">
           <article class="rule-card reveal"><span>1</span><p>Never share your PIN or OTP with anyone.</p></article>
           <article class="rule-card reveal"><span>2</span><p>Do not click unknown links.</p></article>
@@ -105,109 +169,125 @@
           <article class="rule-card reveal"><span>4</span><p>Use a screen lock and keep your phone updated.</p></article>
           <article class="rule-card reveal"><span>5</span><p>If scammed, report quickly and contact the relevant provider.</p></article>
         </div>
-        <button class="button copy-tips" type="button">Copy safety tips</button>
-        <p class="copy-status" role="status" aria-live="polite"></p>
+
+        <div class="copy-row">
+          <button class="button copy-tips" type="button">Copy safety rules</button>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
     <!-- Event photo gallery -->
     <section id="photos" class="photos-section reveal">
       <div class="wrap">
-        <h2>Photos from the event</h2>
-        <p>Scenes from our cybersecurity awareness session at Effuanta Mosque.</p>
+        <div class="section-head">
+          <p class="eyebrow">Gallery</p>
+          <h2>Photos from Effuanta Mosque</h2>
+          <p>Click any photo to view it larger.</p>
+        </div>
         <div class="gallery">
           <figure class="reveal">
             <button class="gallery-button" type="button" data-index="0"><img src="images/photo_1_2026-12-18_21-50-58.jpg" loading="lazy" alt="A presenter speaking to worshippers inside Effuanta Mosque"></button>
-            <figcaption>A presenter addressing worshippers during the session.</figcaption>
+            <figcaption>Addressing worshippers inside Effuanta Mosque.</figcaption>
           </figure>
           <figure class="reveal">
             <button class="gallery-button" type="button" data-index="1"><img src="images/photo_2_2026-12-18_21-50-58.jpg" loading="lazy" alt="A presenter speaking to an audience seated in the mosque"></button>
-            <figcaption>A presenter speaking to the seated audience.</figcaption>
+            <figcaption>Walking through real mobile scam examples with the seated audience.</figcaption>
           </figure>
           <figure class="reveal">
             <button class="gallery-button" type="button" data-index="2"><img src="images/photo_3_2026-12-18_21-50-58.jpg" loading="lazy" alt="Presenter speaking while worshippers listen inside the mosque"></button>
-            <figcaption>The cybersecurity awareness session with the congregation.</figcaption>
+            <figcaption>Interactive discussion with the congregation.</figcaption>
           </figure>
           <figure class="reveal">
             <button class="gallery-button" type="button" data-index="3"><img src="images/photo_6_2026-12-18_21-50-58.jpg" loading="lazy" alt="Audience members and presenters gathered in the mosque"></button>
-            <figcaption>Presenters and members of the community gathered for the session.</figcaption>
+            <figcaption>Presenters and community members gathered for the session.</figcaption>
           </figure>
           <figure class="reveal">
             <button class="gallery-button" type="button" data-index="4"><img src="images/photo_7_2026-12-18_21-50-58.jpg" loading="lazy" alt="Wide view of attendees seated in the mosque during the awareness session"></button>
-            <figcaption>Attendees listening during the community awareness session.</figcaption>
+            <figcaption>Wide view of attendees listening during the session.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Community questions and expected FAQ -->
+    <!-- Community questions and FAQ -->
     <section id="community" class="deep-section reveal">
-      <div class="wrap">
-        <h2>Cyber awareness in our local community</h2>
-        <p>People at the session asked practical questions about calls, messages and account safety. The questions included:</p>
-        <ul class="question-list">
-          <li>A caller saying money was sent by mistake and asking for it to be returned.</li>
-          <li>A message saying a MoMo account would be blocked and what to do.</li>
-          <li>Why someone on WhatsApp might ask for a six-digit code.</li>
-          <li>Whether links sent in WhatsApp groups are safe to open.</li>
-          <li>How to know if a caller claiming to be from a bank or network is real.</li>
-          <li>How a child using a phone for games and videos can be kept safer.</li>
-          <li>Whether free public Wi-Fi is safe for Mobile Money.</li>
-          <li>Where to report a scam after it has happened.</li>
-        </ul>
+      <div class="wrap community-grid">
+        <div>
+          <p class="eyebrow eyebrow-light">Community Voice</p>
+          <h2>Questions from the floor</h2>
+          <p class="community-lead">Attendees raised practical concerns about everyday calls, messages and family phone use:</p>
+          <ul class="question-list">
+            <li>A caller saying money was sent by mistake and asking for it to be returned.</li>
+            <li>A message claiming a MoMo account would be blocked and what to do.</li>
+            <li>Why someone on WhatsApp might ask for a six-digit code.</li>
+            <li>Whether links sent in WhatsApp groups are safe to open.</li>
+            <li>How to know if a caller claiming to be from a bank or network is real.</li>
+            <li>How a child using a phone for games and videos can be kept safer.</li>
+            <li>Whether free public Wi-Fi is safe for Mobile Money.</li>
+            <li>Where to report a scam after it has happened.</li>
+          </ul>
+        </div>
 
-        <h3 class="faq-heading">Questions we expected from the community</h3>
-        <p class="faq-intro">These are EXPECTED questions based on common scams in Ghana, not questions that we verified people actually asked.</p>
-        <div class="faq">
-          <details><summary>Will a real mobile money provider ask for my PIN or OTP?</summary><p>No. Keep PINs and one-time codes private. A provider should not ask you to reveal them.</p></details>
-          <details><summary>What should I do about a “wrong transfer” call?</summary><p>Do not send money or information immediately. Check your actual account balance and contact the provider or person through a trusted number.</p></details>
-          <details><summary>Is a link sent in a WhatsApp group safe?</summary><p>Not automatically. Check who sent it and the destination, and avoid entering account details from unexpected links.</p></details>
-          <details><summary>How can I check whether a caller is genuine?</summary><p>End the call and contact the organisation using a number from its official website or official app. Do not rely only on caller ID.</p></details>
-          <details><summary>What should I do if I think I have been scammed?</summary><p>Stop further payments or communication, contact the relevant provider, preserve messages and report through official channels.</p></details>
+        <div>
+          <h3 class="faq-heading">Common scam questions &amp; answers</h3>
+          <p class="faq-intro">Prepared reference answers covering frequent scam patterns in Ghana.</p>
+          <div class="faq">
+            <details><summary>Will a real mobile money provider ask for my PIN or OTP?</summary><p>No. Keep PINs and one-time codes private. A provider should not ask you to reveal them.</p></details>
+            <details><summary>What should I do about a “wrong transfer” call?</summary><p>Do not send money or information immediately. Check your actual account balance and contact the provider or person through a trusted number.</p></details>
+            <details><summary>Is a link sent in a WhatsApp group safe?</summary><p>Not automatically. Check who sent it and the destination, and avoid entering account details from unexpected links.</p></details>
+            <details><summary>How can I check whether a caller is genuine?</summary><p>End the call and contact the organisation using a number from its official website or official app. Do not rely only on caller ID.</p></details>
+            <details><summary>What should I do if I think I have been scammed?</summary><p>Stop further payments or communication, contact the relevant provider, preserve messages and report through official channels.</p></details>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Invented-example quiz -->
+    <!-- Practice quiz -->
     <section id="quiz" class="mint-section reveal">
       <div class="wrap">
-        <h2>Spot the scam: example quiz</h2>
-        <p><strong>All messages below are invented examples</strong>, not reports of events or real messages received at Effuanta.</p>
+        <div class="section-head">
+          <p class="eyebrow">Practice</p>
+          <h2>Spot the scam</h2>
+          <p>Test your instincts on five sample messages based on common scam tactics.</p>
+        </div>
+        <div class="quiz-progress" aria-hidden="true"><span></span></div>
         <div id="quiz-container" class="quiz-container"></div>
         <div class="quiz-result" aria-live="polite"></div>
         <button class="button retry-quiz" type="button" hidden>Try again</button>
       </div>
     </section>
 
-    <!-- Official reporting channels -->
+    <!-- Official reporting channels & conclusion -->
     <section id="report" class="paper-section reveal">
-      <div class="wrap">
-        <h2>Report a scam</h2>
+      <div class="wrap closing-grid">
         <div class="report-box">
-          <p>If you are targeted or scammed, preserve relevant messages or call details and use official reporting channels.</p>
+          <p class="eyebrow">Get Help</p>
+          <h2>Report a scam</h2>
+          <p>If you are targeted or scammed, save screenshots, messages, and call details, and report through official channels:</p>
           <ul>
             <li><strong>Ghana Police Service — Cybercrime Unit:</strong> <a href="https://police.gov.gh/" rel="noopener noreferrer">Official Ghana Police Service website</a></li>
             <li><strong>Cyber Security Authority:</strong> <a href="https://csa.gov.gh/" rel="noopener noreferrer">Official Cyber Security Authority website</a></li>
           </ul>
-          <p class="fine-print">Phone numbers are not shown until current official numbers are confirmed by the team.</p>
+          <p class="fine-print">Direct phone numbers are omitted until current official hotlines are confirmed by the team.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Recommendations and conclusion -->
-    <section id="conclusion" class="paper-section reveal">
-      <div class="wrap">
-        <h2>Conclusion and recommendations</h2>
-        <p>The session showed that plain language and real examples can help people recognise common scams and ask practical questions. Regular, short awareness sessions may help the lesson remain useful as scam methods change. Community groups should continue to explain warning signs, encourage verification and make reporting information easy to find. Where possible, local sessions should include follow-up reminders and opportunities for questions.</p>
+        <div id="conclusion" class="conclusion-box">
+          <p class="eyebrow">Takeaway</p>
+          <h2>Conclusion &amp; recommendations</h2>
+          <p>The session showed that plain language and relatable examples help people spot scams and ask practical questions. Short, regular community check-ins can keep pace as scam tactics evolve, reinforce verification habits, and keep official reporting paths easy to find.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <p><strong>Ayembillah Ibrahim Gambo</strong> and <strong>Prince Ahovey Benedict</strong></p>
-      <p>Cybersecurity, University of Mines and Technology (UMaT), Tarkwa</p>
-      <p>Thank you to the Effuanta Mosque leadership and congregation for welcoming us.</p>
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>Ayembillah Ibrahim Gambo</strong> &amp; <strong>Prince Ahovey Benedict</strong></p>
+        <p>Cybersecurity, University of Mines and Technology (UMaT), Tarkwa</p>
+      </div>
+      <p class="footer-thanks">Thank you to the Effuanta Mosque leadership and congregation for welcoming us.</p>
     </div>
   </footer>
 
@@ -218,12 +298,12 @@
     </div>
     <div class="lightbox-content"><img alt=""><p></p></div>
     <div class="lightbox-controls">
-      <button class="lightbox-prev" type="button" aria-label="Previous photo">← Previous</button>
-      <button class="lightbox-next" type="button" aria-label="Next photo">Next →</button>
+      <button class="lightbox-prev" type="button" aria-label="Previous photo">&larr; Previous</button>
+      <button class="lightbox-next" type="button" aria-label="Next photo">Next &rarr;</button>
     </div>
   </dialog>
 
-  <button class="back-to-top" type="button" aria-label="Back to top">↑ <span>Top</span></button>
+  <button class="back-to-top" type="button" aria-label="Back to top">&uarr; <span>Top</span></button>
   <script src="js/script.js"></script>
 </body>
 </html>

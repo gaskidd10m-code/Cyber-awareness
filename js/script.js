@@ -1,12 +1,14 @@
 document.documentElement.classList.add('js');
 
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Scam-message example.
 var hint = document.getElementById('hint');
 var flags = document.querySelectorAll('.flag');
 flags.forEach(function (flag) {
   function showWarning() {
     flags.forEach(function (item) {
-      item.classList.remove('on');
+      item.classList.remove('on', 'pulse');
       item.setAttribute('aria-pressed', 'false');
     });
     flag.classList.add('on');
@@ -15,6 +17,7 @@ flags.forEach(function (flag) {
       var label = document.createElement('b');
       label.textContent = 'Warning sign: ';
       hint.replaceChildren(label, document.createTextNode(flag.dataset.tip || ''));
+      hint.classList.add('is-active');
     }
   }
   flag.addEventListener('click', showWarning);
@@ -73,8 +76,11 @@ if ('IntersectionObserver' in window && observedSections.length) {
   observedSections.forEach(function (section) { activeObserver.observe(section); });
 }
 
-// Gentle scroll reveal with reduced-motion support.
-var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Staggered scroll reveal with reduced-motion support.
+document.querySelectorAll('.topics-list .reveal, .rules-grid .reveal, .gallery .reveal').forEach(function (item, idx) {
+  item.style.setProperty('--reveal-delay', ((idx % 6) * 65) + 'ms');
+});
+
 var revealItems = document.querySelectorAll('.reveal');
 if (!reducedMotion && 'IntersectionObserver' in window) {
   var revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -84,10 +90,33 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.01 });
+  }, { threshold: 0.05 });
   revealItems.forEach(function (item) { revealObserver.observe(item); });
 } else {
   revealItems.forEach(function (item) { item.classList.add('visible'); });
+}
+
+// Animated attendance count-up.
+var statEl = document.querySelector('.stat-number[data-count]');
+if (statEl && !reducedMotion && 'IntersectionObserver' in window) {
+  var targetCount = parseInt(statEl.dataset.count, 10);
+  var countObserver = new IntersectionObserver(function (entries, observer) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      var start = null;
+      var duration = 900;
+      function step(ts) {
+        if (!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        statEl.textContent = String(Math.round(eased * targetCount));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+  countObserver.observe(statEl);
 }
 
 // Safety tips copy.
@@ -100,47 +129,50 @@ var safetyTips = [
   '4. Use a screen lock and keep your phone updated.',
   '5. If scammed, report quickly and contact the relevant provider.'
 ].join('\n');
-copyButton.addEventListener('click', async function () {
-  var copied = false;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    try {
-      await navigator.clipboard.writeText(safetyTips);
-      copied = true;
-    } catch (error) {
-      copied = false;
+if (copyButton && copyStatus) {
+  copyButton.addEventListener('click', async function () {
+    var copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(safetyTips);
+        copied = true;
+      } catch (error) {
+        copied = false;
+      }
     }
-  }
-  if (!copied) {
-    try {
-      var temp = document.createElement('textarea');
-      temp.value = safetyTips;
-      temp.setAttribute('readonly', '');
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      copied = document.execCommand('copy');
-      document.body.removeChild(temp);
-    } catch (error) {
-      copied = false;
+    if (!copied) {
+      try {
+        var temp = document.createElement('textarea');
+        temp.value = safetyTips;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (error) {
+        copied = false;
+      }
     }
-  }
-  copyStatus.textContent = copied
-    ? 'Safety tips copied.'
-    : 'Copy is unavailable in this browser. Please select and copy the cards.';
-});
+    copyStatus.textContent = copied
+      ? 'Safety rules copied to clipboard.'
+      : 'Copy is unavailable in this browser. Please select and copy the rules.';
+  });
+}
 
-// Invented-example quiz.
+// Sample-message quiz.
 var quizData = [
-  { text: '“Official” text: Your account is suspended. Reply with your PIN now or lose access.', answer: 'Scam', explanation: 'Invented example. Legitimate services should not ask for a PIN through a message.' },
-  { text: 'A bank’s official app sends a routine in-app notification. It asks you to open the app, not to send a password in a reply.', answer: 'Real', explanation: 'This is an invented example of a normal in-app notification. Verify unexpected notices independently.' },
-  { text: '“You won GH₵5,000. Pay a processing fee to a personal number to receive it.”', answer: 'Scam', explanation: 'Invented example. Unexpected prizes that require payment or personal details are warning signs.' },
-  { text: 'A message claims to be from a loved one and asks for an OTP that was just sent to your phone.', answer: 'Scam', explanation: 'Invented example. Never share an OTP; contact the person through a known channel.' },
-  { text: 'An unknown caller says money was sent by mistake and demands immediate repayment before you verify.', answer: 'Scam', explanation: 'Invented example. Check the account and provider, and do not act only on a caller’s claim.' }
+  { text: '“Official” text: Your account is suspended. Reply with your PIN now or lose access.', answer: 'Scam', explanation: 'Legitimate services do not ask for a PIN through a message.' },
+  { text: 'A bank’s official app sends a routine in-app notification asking you to open the app, not to reply with a password.', answer: 'Real', explanation: 'Normal in-app notices direct you to the official app rather than asking for credentials in a reply.' },
+  { text: '“You won GH₵5,000. Pay a processing fee to a personal number to receive it.”', answer: 'Scam', explanation: 'Unexpected prizes that require an upfront fee or payment to a personal number are classic scam signs.' },
+  { text: 'A message claims to be from a loved one and asks for an OTP that was just sent to your phone.', answer: 'Scam', explanation: 'Never share an OTP; verify the person by calling them on a known number.' },
+  { text: 'An unknown caller says money was sent by mistake and demands immediate repayment before you check your balance.', answer: 'Scam', explanation: 'Always check your actual account balance and verify with your provider before sending anything back.' }
 ];
 var quizContainer = document.getElementById('quiz-container');
 var quizResult = document.querySelector('.quiz-result');
 var retryQuiz = document.querySelector('.retry-quiz');
+var quizProgressBar = document.querySelector('.quiz-progress span');
 var quizAnswers = [];
 
 function renderQuiz() {
@@ -148,6 +180,7 @@ function renderQuiz() {
   quizContainer.innerHTML = '';
   quizResult.textContent = '';
   retryQuiz.hidden = true;
+  if (quizProgressBar) quizProgressBar.style.width = '0%';
   quizData.forEach(function (item, index) {
     var card = document.createElement('article');
     card.className = 'quiz-card';
@@ -167,6 +200,9 @@ function renderQuiz() {
         quizAnswers[index] = correct;
         card.querySelector('.quiz-explanation').textContent = (correct ? 'Correct. ' : 'Not quite. ') + item.explanation;
         var answeredCount = quizAnswers.filter(function (answer) { return answer !== undefined; }).length;
+        if (quizProgressBar) {
+          quizProgressBar.style.width = ((answeredCount / quizData.length) * 100) + '%';
+        }
         if (answeredCount === quizData.length) {
           var score = quizAnswers.filter(Boolean).length;
           quizResult.textContent = 'Score: ' + score + ' of ' + quizData.length;
@@ -253,12 +289,24 @@ document.querySelectorAll('.gallery-button img').forEach(function (img) {
   });
 });
 
-// Back-to-top and navbar scroll shadow.
+// Scroll progress bar, back-to-top, and navbar scroll shadow.
 var backToTop = document.querySelector('.back-to-top');
-window.addEventListener('scroll', function () {
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 12);
-  backToTop.classList.toggle('show', window.scrollY > 500);
-}, { passive: true });
-backToTop.addEventListener('click', function () {
-  window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
-});
+var scrollBar = document.querySelector('.scroll-progress span');
+function updateScrollUI() {
+  var y = window.scrollY;
+  if (nav) nav.classList.toggle('scrolled', y > 12);
+  if (backToTop) backToTop.classList.toggle('show', y > 500);
+  if (scrollBar) {
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
+    scrollBar.style.transform = 'scaleX(' + ratio + ')';
+  }
+}
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+updateScrollUI();
+
+if (backToTop) {
+  backToTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+}
