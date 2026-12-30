@@ -752,6 +752,57 @@ figcaption { color: var(--muted); font-size: .89rem; margin-top: .5rem; line-hei
 .quiz-result.is-done { animation: checkPop .38s var(--ease-out); }
 
 /* Closing section */
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+.report-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.report-code {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--green);
+  background: var(--mist);
+  padding: .35rem .7rem;
+  border-radius: 6px;
+  margin-bottom: .85rem;
+}
+.report-card h3 { margin-bottom: .45rem; }
+.report-card p { color: var(--muted); font-size: .95rem; margin-bottom: 1.1rem; }
+.report-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  align-items: flex-start;
+}
+.report-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.report-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: .92rem;
+  display: grid;
+  gap: .3rem;
+}
 .closing-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -934,7 +985,7 @@ footer p:last-child { margin-bottom: 0; }
 
 /* Responsive: tablet & mobile nav */
 @media (max-width: 960px) {
-  .split-intro, .community-grid, .closing-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .split-intro, .community-grid, .closing-grid, .report-cards { grid-template-columns: 1fr; gap: 1.5rem; }
   .rules-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
 }
 
@@ -968,7 +1019,8 @@ footer p:last-child { margin-bottom: 0; }
   .rule-card p { margin: .15rem 0 0; }
   .copy-tips, .retry-quiz { width: 100%; }
   .gallery { grid-template-columns: 1fr; }
-  .report-box { padding: 1.15rem; }
+  .report-box, .report-card { padding: 1.15rem; }
+  .report-action { width: 100%; }
   .quiz-options button { flex: 1 1 120px; }
   .lightbox { width: 96vw; height: 90vh; padding: .75rem; }
   .lightbox-controls button { flex: 1; }

@@ -257,6 +257,31 @@ ruleCards.forEach(function (card, index) {
   });
 });
 
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      // Fall back to execCommand below.
+    }
+  }
+  try {
+    var temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+    var copied = document.execCommand('copy');
+    document.body.removeChild(temp);
+    return copied;
+  } catch (error) {
+    return false;
+  }
+}
+
 // Safety tips copy.
 var copyButton = document.querySelector('.copy-tips');
 var copyStatus = document.querySelector('.copy-status');
@@ -269,30 +294,7 @@ var safetyTips = [
 ].join('\n');
 if (copyButton && copyStatus) {
   copyButton.addEventListener('click', async function () {
-    var copied = false;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(safetyTips);
-        copied = true;
-      } catch (error) {
-        copied = false;
-      }
-    }
-    if (!copied) {
-      try {
-        var temp = document.createElement('textarea');
-        temp.value = safetyTips;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        copied = document.execCommand('copy');
-        document.body.removeChild(temp);
-      } catch (error) {
-        copied = false;
-      }
-    }
+    var copied = await copyText(safetyTips);
     copyStatus.textContent = copied
       ? 'Safety rules copied to clipboard.'
       : 'Copy is unavailable in this browser. Please select and copy the rules.';
@@ -302,6 +304,23 @@ if (copyButton && copyStatus) {
     }
   });
 }
+
+// USSD code copy in Report a scam section.
+document.querySelectorAll('.copy-ussd').forEach(function (button) {
+  var defaultLabel = button.textContent;
+  var statusEl = button.parentElement.querySelector('.copy-ussd-status');
+  button.addEventListener('click', async function () {
+    var code = button.dataset.copy || '*170#';
+    var copied = await copyText(code);
+    if (statusEl) {
+      statusEl.textContent = copied ? code + ' copied to clipboard.' : 'Unable to copy ' + code + '.';
+    }
+    if (copied) {
+      button.textContent = 'Copied ' + code + ' \u2713';
+      setTimeout(function () { button.textContent = defaultLabel; }, 2200);
+    }
+  });
+});
 
 // FAQ Expand all / Collapse all.
 var faqToggleAll = document.querySelector('.faq-toggle-all');
